@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數學樂學園 - 小學二年級數學遊戲</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Microsoft JhengHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6ecbf5 0%, #059ee3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        .header h1 {
+            color: #ff6b6b;
+            font-size: 2.8rem;
+            text-shadow: 3px 3px 0 #ffd166;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #fff;
+            font-size: 1.2rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: #ffd166;
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+        }
+        
+        .tab:hover {
+            background-color: #ffc145;
+        }
+        
+        .tab.active {
+            background-color: #ff9e6d;
+            color: white;
+        }
+        
+        .content-area {
+            padding: 20px;
+            min-height: 500px;
+            display: none;
+        }
+        
+        .content-area.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .game-title {
+            color: #06d6a0;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px dashed #06d6a0;
+            padding-bottom: 10px;
+        }
+        
+        .game-container {
+            background-color: #f9f9f9;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .problem {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option {
+            background-color: #118ab2;
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.8rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #0a6c8f;
+            transform: translateY(-5px);
+        }
+        
+        .option.correct {
+            background-color: #06d6a0;
+            animation: pulse 0.5s;
+        }
+        
+        .option.wrong {
+            background-color: #ef476f;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .feedback {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 40px;
+        }
+        
+        .correct-feedback {
+            color: #06d6a0;
+        }
+        
+        .wrong-feedback {
+            color: #ef476f;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #ff9e6d;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff8a5b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 158, 109, 0.4);
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ffd166;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ef476f;
+        }
+        
+        .score-label {
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            z-index: 10;
+        }
+        
+        .character img {
+            width: 100%;
+        }
+        
+        .instructions {
+            background-color: #cbf3f0;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .fun-fact {
+            background-color: #ffd6e0;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .problem {
+                font-size: 1.8rem;
+            }
+            
+            .tab {
+                font-size: 1rem;
+                padding: 10px 5px;
+            }
+            
+            .character {
+                width: 80px;
+            }
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #06d6a0;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .star {
+            font-size: 2rem;
+            color: #ddd;
+        }
+        
+        .star.filled {
+            color: #ffd166;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>數學樂學園</h1>
+        <p>小學二年級數學遊戲 - 加法、減法、乘法、除法</p>
+    </div>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="addition">加法挑戰</div>
+            <div class="tab" data-tab="subtraction">減法挑戰</div>
+            <div class="tab" data-tab="multiplication">乘法挑戰</div>
+            <div class="tab" data-tab="division">除法挑戰</div>
+        </div>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-value" id="score">0</div>
+                <div class="score-label">得分</div>
+            </div>
+            <div class="score-item">
+                <div class="score-value" id="streak">0</div>
+                <div class="score-label">連續答對</div>
+            </div>
+            <div class="score-item">
+                <div class="score-value" id="level">1</div>
+                <div class="score-label">等級</div>
+            </div>
+        </div>
+        
+        <div class="instructions" id="instructions">
+            歡迎來到數學樂學園！請選擇一個數學挑戰，回答問題並獲得積分。連續答對可以獲得更多分數哦！
+        </div>
+        
+        <div id="addition" class="content-area active">
+            <h2 class="game-title"><i class="fas fa-plus-circle"></i> 加法挑戰</h2>
+            <div class="game-container">
+                <div class="problem" id="addition-problem">5 + 3 = ?</div>
+                <div class="options" id="addition-options">
+                    <button class="option" data-value="7">7</button>
+                    <button class="option" data-value="8">8</button>
+                    <button class="option" data-value="9">9</button>
+                    <button class="option" data-value="10">10</button>
+                </div>
+                <div class="feedback" id="addition-feedback"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="addition-progress"></div>
+                </div>
+                
+                <div class="stars">
+                    <div class="star" id="addition-star-1">★</div>
+                    <div class="star" id="addition-star-2">★</div>
+                    <div class="star" id="addition-star-3">★</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="subtraction" class="content-area">
+            <h2 class="game-title"><i class="fas fa-minus-circle"></i> 減法挑戰</h2>
+            <div class="game-container">
+                <div class="problem" id="subtraction-problem">9 - 4 = ?</div>
+                <div class="options" id="subtraction-options">
+                    <button class="option" data-value="4">4</button>
+                    <button class="option" data-value="5">5</button>
+                    <button class="option" data-value="6">6</button>
+                    <button class="option" data-value="7">7</button>
+                </div>
+                <div class="feedback" id="subtraction-feedback"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="subtraction-progress"></div>
+                </div>
+                
+                <div class="stars">
+                    <div class="star" id="subtraction-star-1">★</div>
+                    <div class="star" id="subtraction-star-2">★</div>
+                    <div class="star" id="subtraction-star-3">★</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="multiplication" class="content-area">
+            <h2 class="game-title"><i class="fas fa-times-circle"></i> 乘法挑戰</h2>
+            <div class="game-container">
+                <div class="problem" id="multiplication-problem">3 × 4 = ?</div>
+                <div class="options" id="multiplication-options">
+                    <button class="option" data-value="10">10</button>
+                    <button class="option" data-value="12">12</button>
+                    <button class="option" data-value="14">14</button>
+                    <button class="option" data-value="16">16</button>
+                </div>
+                <div class="feedback" id="multiplication-feedback"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="multiplication-progress"></div>
+                </div>
+                
+                <div class="stars">
+                    <div class="star" id="multiplication-star-1">★</div>
+                    <div class="star" id="multiplication-star-2">★</div>
+                    <div class="star" id="multiplication-star-3">★</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="division" class="content-area">
+            <h2 class="game-title"><i class="fas fa-divide-circle"></i> 除法挑戰</h2>
+            <div class="game-container">
+                <div class="problem" id="division-problem">12 ÷ 3 = ?</div>
+                <div class="options" id="division-options">
+                    <button class="option" data-value="3">3</button>
+                    <button class="option" data-value="4">4</button>
+                    <button class="option" data-value="5">5</button>
+                    <button class="option" data-value="6">6</button>
+                </div>
+                <div class="feedback" id="division-feedback"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="division-progress"></div>
+                </div>
+                
+                <div class="stars">
+                    <div class="star" id="division-star-1">★</div>
+                    <div class="star" id="division-star-2">★</div>
+                    <div class="star" id="division-star-3">★</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="hint-btn">
+                <i class="fas fa-lightbulb"></i> 提示
+            </button>
+            <button class="btn btn-primary" id="next-btn">
+                下一題 <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        
+        <div class="fun-fact" id="fun-fact">
+            你知道嗎？數學是宇宙的語言！星星的運動、植物的生長，都遵循著數學規律。
+        </div>
+    </div>
+    
+    <div class="character">
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f9e0.svg" alt="聰明大腦">
+    </div>
+
+    <script>
+        // 遊戲狀態
+        const gameState = {
+            score: 0,
+            streak: 0,
+            level: 1,
+            currentGame: 'addition',
+            correctAnswer: null,
+            progress: {
+                addition: 0,
+                subtraction: 0,
+                multiplication: 0,
+                division: 0
+            },
+            stars: {
+                addition: 0,
+                subtraction: 0,
+                multiplication: 0,
+                division: 0
+            }
+        };
+        
+        // 趣味事實
+        const funFacts = [
+            "你知道嗎？蜜蜂用六邊形建造蜂巢，因為這是最節省材料的形狀！",
+            "你知道嗎？數學中的等號(=)是1557年由英國數學家羅伯特·雷科德發明的！",
+            "你知道嗎？圓周率π的小數點後有無限多位數字，沒有重複的模式！",
+            "你知道嗎？數字0是印度數學家發明的，後來傳到阿拉伯和歐洲！",
+            "你知道嗎？蝴蝶的翅膀圖案是對稱的，這也是一種數學規律！",
+            "你知道嗎？一年有365天，但地球繞太陽一圈實際需要365.2422天！",
+            "你知道嗎？雪花總是六邊形，因為水分子結晶時形成六角形結構！"
+        ];
+        
+        // 遊戲初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 設置標籤切換
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 更新活躍標籤
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新內容區域
+                    document.querySelectorAll('.content-area').forEach(area => {
+                        area.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // 更新遊戲狀態
+                    gameState.currentGame = tabId;
+                    
+                    // 更新說明
+                    updateInstructions();
+                    
+                    // 生成新問題
+                    generateProblem(tabId);
+                });
+            });
+            
+            // 設置選項按鈕
+            setupOptionButtons();
+            
+            // 設置控制按鈕
+            document.getElementById('hint-btn').addEventListener('click', showHint);
+            document.getElementById('next-btn').addEventListener('click', nextProblem);
+            
+            // 初始化所有遊戲的問題
+            ['addition', 'subtraction', 'multiplication', 'division'].forEach(game => {
+                generateProblem(game);
+            });
+            
+            // 更新說明
+            updateInstructions();
+            
+            // 顯示隨機趣味事實
+            showRandomFunFact();
+        });
+        
+        // 設置選項按鈕事件
+        function setupOptionButtons() {
+            ['addition', 'subtraction', 'multiplication', 'division'].forEach(game => {
+                const options = document.getElementById(`${game}-options`);
+                options.querySelectorAll('.option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        const selectedValue = parseInt(this.getAttribute('data-value'));
+                        checkAnswer(game, selectedValue);
+                    });
+                });
+            });
+        }
+        
+        // 生成數學問題
+        function generateProblem(gameType) {
+            let problem, answer, options;
+            
+            // 根據等級調整數字範圍
+            const maxNumber = 5 + gameState.level * 3;
+            
+            switch(gameType) {
+                case 'addition':
+                    const a1 = Math.floor(Math.random() * maxNumber) + 1;
+                    const b1 = Math.floor(Math.random() * maxNumber) + 1;
+                    answer = a1 + b1;
+                    problem = `${a1} + ${b1} = ?`;
+                    break;
+                    
+                case 'subtraction':
+                    const a2 = Math.floor(Math.random() * maxNumber) + 5;
+                    const b2 = Math.floor(Math.random() * Math.min(a2, maxNumber)) + 1;
+                    answer = a2 - b2;
+                    problem = `${a2} - ${b2} = ?`;
+                    break;
+                    
+                case 'multiplication':
+                    const a3 = Math.floor(Math.random() * Math.min(5, maxNumber/2)) + 1;
+                    const b3 = Math.floor(Math.random() * Math.min(5, maxNumber/2)) + 1;
+                    answer = a3 * b3;
+                    problem = `${a3} × ${b3} = ?`;
+                    break;
+                    
+                case 'division':
+                    const b4 = Math.floor(Math.random() * Math.min(5, maxNumber/2)) + 1;
+                    const answer4 = Math.floor(Math.random() * Math.min(5, maxNumber/2)) + 1;
+                    const a4 = b4 * answer4;
+                    answer = answer4;
+                    problem = `${a4} ÷ ${b4} = ?`;
+                    break;
+            }
+            
+            // 儲存正確答案
+            gameState.correctAnswer = answer;
+            
+            // 更新問題顯示
+            document.getElementById(`${gameType}-problem`).textContent = problem;
+            
+            // 生成選項（包含正確答案和三個隨機錯誤答案）
+            const optionValues = generateOptions(answer, gameType);
+            const optionElements = document.getElementById(`${gameType}-options`).querySelectorAll('.option');
+            
+            optionElements.forEach((option, index) => {
+                option.textContent = optionValues[index];
+                option.setAttribute('data-value', optionValues[index]);
+                option.classList.remove('correct', 'wrong');
+            });
+            
+            // 清除反饋
+            document.getElementById(`${gameType}-feedback`).textContent = '';
+            document.getElementById(`${gameType}-feedback`).className = 'feedback';
+        }
+        
+        // 生成選項
+        function generateOptions(correctAnswer, gameType) {
+            const options = [correctAnswer];
+            
+            // 根據遊戲類型決定錯誤答案的生成範圍
+            let range = 5;
+            if (gameType === 'multiplication' || gameType === 'division') {
+                range = Math.max(3, Math.floor(correctAnswer * 0.5));
+            }
+            
+            // 生成三個錯誤答案
+            while (options.length < 4) {
+                // 錯誤答案在正確答案附近，但不會太接近
+                let wrongAnswer;
+                if (gameType === 'addition' || gameType === 'subtraction') {
+                    wrongAnswer = correctAnswer + Math.floor(Math.random() * range * 2) - range;
+                } else {
+                    wrongAnswer = correctAnswer + Math.floor(Math.random() * range * 2) - range;
+                }
+                
+                // 確保錯誤答案為正數且與正確答案不同，且不在選項中
+                if (wrongAnswer > 0 && wrongAnswer !== correctAnswer && !options.includes(wrongAnswer)) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            // 隨機排序選項
+            return shuffleArray(options);
+        }
+        
+        // 檢查答案
+        function checkAnswer(gameType, selectedValue) {
+            const feedbackElement = document.getElementById(`${gameType}-feedback`);
+            const correctAnswer = gameState.correctAnswer;
+            const options = document.getElementById(`${gameType}-options`).querySelectorAll('.option');
+            
+            // 顯示正確/錯誤答案
+            options.forEach(option => {
+                const value = parseInt(option.getAttribute('data-value'));
+                if (value === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (value === selectedValue && selectedValue !== correctAnswer) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            if (selectedValue === correctAnswer) {
+                // 正確答案
+                feedbackElement.textContent = '太棒了！答對了！🎉';
+                feedbackElement.className = 'feedback correct-feedback';
+                
+                // 更新分數和連續答對
+                gameState.score += 10 + gameState.streak;
+                gameState.streak += 1;
+                
+                // 更新進度
+                gameState.progress[gameType] += 25;
+                if (gameState.progress[gameType] > 100) gameState.progress[gameType] = 100;
+                
+                // 更新星星
+                if (gameState.progress[gameType] >= 33 && gameState.stars[gameType] < 1) {
+                    gameState.stars[gameType] = 1;
+                }
+                if (gameState.progress[gameType] >= 66 && gameState.stars[gameType] < 2) {
+                    gameState.stars[gameType] = 2;
+                }
+                if (gameState.progress[gameType] >= 100 && gameState.stars[gameType] < 3) {
+                    gameState.stars[gameType] = 3;
+                }
+                
+                // 檢查是否升級
+                if (gameState.streak % 5 === 0) {
+                    gameState.level += 1;
+                }
+            } else {
+                // 錯誤答案
+                feedbackElement.textContent = `再試一次！正確答案是 ${correctAnswer}。`;
+                feedbackElement.className = 'feedback wrong-feedback';
+                
+                // 重置連續答對
+                gameState.streak = 0;
+            }
+            
+            // 更新顯示
+            updateDisplay(gameType);
+            
+            // 顯示趣味事實（20%機率）
+            if (Math.random() < 0.2) {
+                showRandomFunFact();
+            }
+        }
+        
+        // 更新顯示
+        function updateDisplay(gameType) {
+            document.getElementById('score').textContent = gameState.score;
+            document.getElementById('streak').textContent = gameState.streak;
+            document.getElementById('level').textContent = gameState.level;
+            
+            // 更新進度條
+            document.getElementById(`${gameType}-progress`).style.width = `${gameState.progress[gameType]}%`;
+            
+            // 更新星星
+            for (let i = 1; i <= 3; i++) {
+                const starElement = document.getElementById(`${gameType}-star-${i}`);
+                if (i <= gameState.stars[gameType]) {
+                    starElement.classList.add('filled');
+                } else {
+                    starElement.classList.remove('filled');
+                }
+            }
+            
+            // 更新說明
+            updateInstructions();
+        }
+        
+        // 顯示提示
+        function showHint() {
+            const currentGame = gameState.currentGame;
+            const feedbackElement = document.getElementById(`${currentGame}-feedback`);
+            
+            // 提示可以是關於正確答案的線索
+            const correctAnswer = gameState.correctAnswer;
+            let hint = '';
+            
+            if (currentGame === 'addition') {
+                hint = `提示：嘗試用手指或畫圖來計算！答案是接近${correctAnswer + Math.floor(Math.random() * 3) - 1}的數字。`;
+            } else if (currentGame === 'subtraction') {
+                hint = `提示：從大的數字中拿走小的數字！答案是接近${correctAnswer + Math.floor(Math.random() * 3) - 1}的數字。`;
+            } else if (currentGame === 'multiplication') {
+                hint = `提示：乘法是重複的加法！答案是接近${correctAnswer + Math.floor(Math.random() * 3) - 1}的數字。`;
+            } else if (currentGame === 'division') {
+                hint = `提示：除法是平均分配！答案是接近${correctAnswer + Math.floor(Math.random() * 3) - 1}的數字。`;
+            }
+            
+            feedbackElement.textContent = hint;
+            feedbackElement.className = 'feedback';
+            
+            // 扣分作為提示的代價
+            gameState.score = Math.max(0, gameState.score - 5);
+            document.getElementById('score').textContent = gameState.score;
+        }
+        
+        // 下一題
+        function nextProblem() {
+            generateProblem(gameState.currentGame);
+        }
+        
+        // 更新說明
+        function updateInstructions() {
+            const instructions = document.getElementById('instructions');
+            const currentGame = gameState.currentGame;
+            
+            let gameName = '';
+            switch(currentGame) {
+                case 'addition': gameName = '加法'; break;
+                case 'subtraction': gameName = '減法'; break;
+                case 'multiplication': gameName = '乘法'; break;
+                case 'division': gameName = '除法'; break;
+            }
+            
+            instructions.textContent = `你正在玩${gameName}挑戰！你已經獲得${gameState.stars[currentGame]}顆星星。連續答對${gameState.streak}題，等級${gameState.level}。`;
+        }
+        
+        // 顯示隨機趣味事實
+        function showRandomFunFact() {
+            const funFactElement = document.getElementById('fun-fact');
+            const randomIndex = Math.floor(Math.random() * funFacts.length);
+            funFactElement.textContent = funFacts[randomIndex];
+            funFactElement.style.display = 'block';
+            
+            // 5秒後隱藏
+            setTimeout(() => {
+                funFactElement.style.display = 'none';
+            }, 5000);
+        }
+        
+        // 洗牌陣列（用於隨機排序選項）
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+    </script>
+</body>
+</html>
